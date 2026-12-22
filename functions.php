@@ -18,12 +18,13 @@ require_once get_template_directory() . '/inc/setup.php';
  * Styles and scripts.
  */
 require_once get_template_directory() . '/inc/enqueue.php';
+require_once get_template_directory() . '/inc/vlibras.php';
 
 
 /**
- * Navigation menus.
+ * Navigation menu locations are registered exclusively in inc/setup.php.
+ * The legacy inc/menus.php registration is intentionally not loaded.
  */
-require_once get_template_directory() . '/inc/menus.php';
 
 
 /**
@@ -154,3 +155,13 @@ require_once get_template_directory() . '/inc/links-institucionais/meta-boxes.ph
 require_once get_template_directory() . '/inc/links-institucionais/queries.php';
 require_once get_template_directory() . '/inc/links-institucionais/home-shortcode.php';
 
+/** Cookie consent. */
+require_once get_template_directory() . '/inc/cookie-consent.php';
+
+/** Google integrations. */
+require_once get_template_directory() . '/inc/google-integrations.php';
+
+/**
+ * Mapa do Site.
+ */
+require_once get_template_directory() . '/inc/sitemap.php';

@@ -376,7 +376,6 @@ function conferp_get_regionals() {
 		'https://www.conrerp2.org.br/' => 'CONRERP 2ª Região',
 		'https://www.conrerp3.org.br/' => 'CONRERP 3ª Região',
 		'https://www.conrerp4.org.br/' => 'CONRERP 4ª Região',
-		'https://www.conrerp5.org.br/' => 'CONRERP 5ª Região',
 		'https://www.conrerp6.org.br/' => 'CONRERP 6ª Região',
 	);
 }

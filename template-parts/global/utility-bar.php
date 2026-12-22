@@ -120,7 +120,7 @@ $conferp_regionals = conferp_get_regionals();
 			<!-- Transparência -->
 
 			<a
-				href="https://www.conferp.org.br/transparencia/"
+				href="https://www.studiosti.com.br/PortalTransparencia/Relacoespublicas/CONFERP/Default.aspx"
 				class="conferp-utility-bar__link"
 			>
 
@@ -289,7 +289,7 @@ $conferp_regionals = conferp_get_regionals();
 			<div class="conferp-utility-bar__registered">
 
 				<a
-					href="#"
+					href="/area-do-registrado/"
 					class="btn conferp-utility-bar__registered-button"
 				>
 					<?php esc_html_e( 'Área do Registrado', 'conferp' ); ?>
@@ -311,7 +311,7 @@ $conferp_regionals = conferp_get_regionals();
 				<!-- Transparência -->
 
 				<a
-					href="https://www.conferp.org.br/transparencia/"
+					href="https://www.studiosti.com.br/PortalTransparencia/Relacoespublicas/CONFERP/Default.aspx"
 					class="
 						conferp-utility-bar__mobile-link
 						conferp-utility-bar__mobile-link--transparency
@@ -354,7 +354,7 @@ $conferp_regionals = conferp_get_regionals();
 				<!-- Área do Registrado -->
 
 				<a
-					href="#"
+					href="/area-do-registrado/"
 					class="conferp-utility-bar__mobile-link"
 					aria-label="<?php esc_attr_e( 'Área do Registrado', 'conferp' ); ?>"
 				>

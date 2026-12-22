@@ -114,6 +114,58 @@ document.addEventListener('DOMContentLoaded', () => {
 	// Font size
 	// ======================================================
 
+	// Capture original inline declarations so 100% restores the exact design.
+	const fontOverrides = new Map();
+	const fontProperties = ['font-size', 'line-height'];
+	const excludedFonts = '[vw], [vw] *, #wpadminbar, #wpadminbar *, svg, svg *, i, .dashicons, .elementor-icon, .elementor-icon *, .screen-reader-text, script, style, template, noscript, iframe, canvas';
+	let fontFrame = 0;
+	let printing = false;
+
+	const restoreFontOverrides = () => {
+		fontOverrides.forEach((properties, element) => {
+			properties.forEach(([property, value, priority]) => {
+				if (value) element.style.setProperty(property, value, priority);
+				else element.style.removeProperty(property);
+			});
+		});
+		fontOverrides.clear();
+	};
+
+	const refreshFontScale = () => {
+		fontFrame = 0;
+		restoreFontOverrides();
+		const scale = printing ? 1 : getCurrentFontSize() / 100;
+		// Measure at 100%, before writing any scaled values. This avoids
+		// compounding inherited em/rem sizes or previously applied values.
+		html.style.setProperty('--conferp-font-scale', '1');
+		if (scale === 1) return;
+		const measurements = [];
+		for (const element of document.body.querySelectorAll('*')) {
+			if (!(element instanceof HTMLElement) || element.matches(excludedFonts)) continue;
+			const computed = getComputedStyle(element);
+			const size = parseFloat(computed.fontSize);
+			if (!Number.isFinite(size) || size <= 0) continue;
+			const line = computed.lineHeight;
+			measurements.push([element, size, line]);
+		}
+		// Keep the existing root scale for rem-based spacing, but normalize
+		// each text size against its original computed value exactly once.
+		html.style.setProperty('--conferp-font-scale', String(scale));
+		for (const [element, size, line] of measurements) {
+			fontOverrides.set(element, fontProperties.map(property => [
+				property, element.style.getPropertyValue(property), element.style.getPropertyPriority(property)
+			]));
+			element.style.setProperty('font-size', `${size * scale}px`, 'important');
+			if (line.endsWith('px')) element.style.setProperty('line-height', `${parseFloat(line) * scale}px`, 'important');
+		}
+	};
+
+	const scheduleFontRefresh = () => {
+		if (printing || getCurrentFontSize() === FONT_DEFAULT || fontFrame) return;
+		fontFrame = requestAnimationFrame(refreshFontScale);
+	};
+
+
 	/**
 	 * Apply the global font scale.
 	 */
@@ -130,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		);
 
 		html.dataset.conferpFontSize = normalizedSize;
+		refreshFontScale();
 
 	};
 
@@ -240,5 +293,20 @@ document.addEventListener('DOMContentLoaded', () => {
 			? FONT_DEFAULT
 			: storedFontSize
 	);
+
+	// Recalculate responsive typography and newly inserted Elementor content.
+	window.addEventListener('resize', scheduleFontRefresh);
+	window.addEventListener('load', scheduleFontRefresh);
+	if (document.fonts) document.fonts.ready.then(scheduleFontRefresh);
+	new MutationObserver(scheduleFontRefresh).observe(document.body, { childList: true, subtree: true });
+	window.addEventListener('beforeprint', () => {
+		printing = true;
+		if (fontFrame) cancelAnimationFrame(fontFrame);
+		refreshFontScale();
+	});
+	window.addEventListener('afterprint', () => {
+		printing = false;
+		refreshFontScale();
+	});
 
 });

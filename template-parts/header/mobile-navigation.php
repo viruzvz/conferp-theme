@@ -141,7 +141,7 @@ $institution_name = get_theme_mod(
 
 				<button
 					type="button"
-					class="mobile-navigation__search-toggle"
+					class="mobile-navigation__search-toggle d-none"
 					aria-controls="mobile-search-panel"
 					aria-expanded="false"
 					aria-label="<?php esc_attr_e( 'Abrir busca', 'conferp' ); ?>"

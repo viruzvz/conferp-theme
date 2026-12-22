@@ -1215,3 +1215,38 @@
         }
     }
 }
+
+
+/* =========================================================
+   HERO CAROUSEL — ELEMENTOR EDITOR
+   =========================================================
+ * Exibe todos os slides no ambiente de edição.
+ * Preserva o comportamento do carousel no front-end.
+ */
+
+body.elementor-editor-active,
+body.elementor-editor-preview,
+html.elementor-html {
+    .hero-carousel {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+        gap: 16px !important;
+    }
+
+    .hero-carousel .hero-carousel__slide {
+        display: flex !important;
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        flex-shrink: 0 !important;
+        transition: none !important;
+    }
+
+    .hero-carousel__pagination {
+        display: none !important;
+    }
+}

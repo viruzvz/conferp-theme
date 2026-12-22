@@ -130,7 +130,7 @@ defined( 'ABSPATH' ) || exit;
 
 		<?php
 		conferp_icon(
-			'accessibility',
+			'universal-access',
 			array(
 				'class' => 'conferp-accessibility-sticky__trigger-icon',
 			)

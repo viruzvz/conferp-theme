@@ -8,7 +8,23 @@ get_header();
     $id = get_the_ID();
     $meta = static function ( $key ) use ( $id ) { return get_post_meta( $id, '_contrato_' . $key, true ); };
     $format_date = static function ( $date ) { if ( ! is_string( $date ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) { return ''; } return date_i18n( 'd/m/Y', strtotime( $date . ' 12:00:00' ) ); };
-    $format_money = static function ( $value ) { if ( '' === (string) $value ) { return ''; } $value = trim( (string) $value ); $value = str_replace( array( 'R$', ' ', '.' ), '', $value ); $value = str_replace( ',', '.', $value ); return is_numeric( $value ) ? 'R$ ' . number_format( (float) $value, 2, ',', '.' ) : ''; };
+    $format_money = static function ( $value ) {
+        $value = trim( str_replace( array( 'R$', ' ', "\xc2\xa0" ), '', (string) $value ) );
+        if ( '' === $value ) {
+            return '';
+        }
+
+        // Formato brasileiro (37.160,00 ou 37160,00).
+        if ( false !== strpos( $value, ',' ) ) {
+            $value = str_replace( '.', '', $value );
+            $value = str_replace( ',', '.', $value );
+        }
+        // Formato decimal do banco (37160.00): manter o ponto decimal.
+
+        return is_numeric( $value )
+            ? 'R$ ' . number_format( (float) $value, 2, ',', '.' )
+            : '';
+    };
     $terms = static function ( $taxonomy ) use ( $id ) { $list = get_the_terms( $id, $taxonomy ); return ( ! is_wp_error( $list ) && $list ) ? implode( ', ', wp_list_pluck( $list, 'name' ) ) : ''; };
     $pdf_id = absint( $meta( 'pdf_id' ) );
     $pdf_url = $pdf_id && 'application/pdf' === get_post_mime_type( $pdf_id ) ? wp_get_attachment_url( $pdf_id ) : '';

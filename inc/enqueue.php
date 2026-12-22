@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Enqueue scripts and styles.
@@ -20,6 +19,21 @@ function conferp_enqueue_assets() {
 
 	$theme_version = wp_get_theme()->get( 'Version' );
 
+	$cookie_consent_path = get_template_directory() . '/assets/js/cookie-consent.js';
+	if ( file_exists( $cookie_consent_path ) ) {
+		wp_enqueue_script( 'conferp-cookie-consent', get_template_directory_uri() . '/assets/js/cookie-consent.js', array(), filemtime( $cookie_consent_path ), true );
+	}
+
+
+	/** Google Tag Manager — consent-gated integration. */
+	$google_path = get_template_directory() . '/assets/js/google-integrations.js';
+	$google_config = conferp_google_integrations_config();
+	if ( $google_config && file_exists( $google_path ) && wp_script_is( 'conferp-cookie-consent', 'enqueued' ) ) {
+		wp_enqueue_script( 'conferp-google-integrations', get_template_directory_uri() . '/assets/js/google-integrations.js', array( 'conferp-cookie-consent' ), filemtime( $google_path ), true );
+		wp_add_inline_script( 'conferp-google-integrations', 'window.conferpGoogleConfig = ' . wp_json_encode( $google_config ) . ';', 'before' );
+	}
+
+
 	/**
 	 * Asset paths used for cache busting.
 	 */
@@ -27,6 +41,7 @@ function conferp_enqueue_assets() {
 	$theme_js_path             = get_template_directory() . '/assets/js/theme.js';
 	$utility_bar_js_path       = get_template_directory() . '/assets/js/utility-bar.js';
 	$accessibility_js_path     = get_template_directory() . '/assets/js/accessibility.js';
+	$primary_navigation_js_path = get_template_directory() . '/assets/js/primary-navigation.js';
 	$mobile_navigation_js_path = get_template_directory() . '/assets/js/mobile-navigation.js';
 	$hero_carousel_js_path     = get_template_directory() . '/assets/js/hero-carousel.js';
 	$load_more_js_path           = get_template_directory() . '/assets/js/load-more.js';
@@ -105,6 +120,14 @@ function conferp_enqueue_assets() {
 	 */
 
 	wp_enqueue_script(
+		'conferp-primary-navigation',
+		get_template_directory_uri() . '/assets/js/primary-navigation.js',
+		array(),
+		filemtime( $primary_navigation_js_path ),
+		true
+	);
+
+	wp_enqueue_script(
 		'conferp-mobile-navigation',
 		get_template_directory_uri() . '/assets/js/mobile-navigation.js',
 		array(),
@@ -174,7 +197,8 @@ function conferp_enqueue_assets() {
 	 * O enqueue.php é o único responsável pelo carregamento do JS.
 	 * O script só inicializa quando encontra o carrossel no DOM.
 	 */
-	if ( is_front_page() && file_exists( $home_links_js_path ) ) {
+
+	if ( file_exists( $home_links_js_path ) ) {
 		wp_enqueue_script(
 			'conferp-home-links-institucionais',
 			get_template_directory_uri() . '/assets/js/home-links-institucionais.js',
@@ -219,6 +243,20 @@ function conferp_enqueue_assets() {
 }
 
 add_action( 'wp_enqueue_scripts', 'conferp_enqueue_assets' );
+
+/** TEMPORÁRIO — Comunicado de implantação, somente na home. */
+function conferp_enqueue_home_popup() {
+    if ( ! is_front_page() ) { return; }
+    $path = get_template_directory() . '/assets/js/home-popup-comunicado.js';
+    if ( ! file_exists( $path ) ) { return; }
+    $deps = array( 'bootstrap' );
+    if ( wp_script_is( 'conferp-cookie-consent', 'enqueued' ) ) {
+        $deps[] = 'conferp-cookie-consent';
+    }
+    wp_enqueue_script( 'conferp-home-popup-comunicado', get_template_directory_uri() . '/assets/js/home-popup-comunicado.js', $deps, filemtime( $path ), true );
+}
+add_action( 'wp_enqueue_scripts', 'conferp_enqueue_home_popup', 20 );
+
 
 
 /**
@@ -313,3 +351,4 @@ function conferp_enqueue_contratos_admin_assets() {
     wp_enqueue_script( 'conferp-contratos-admin', get_template_directory_uri() . '/assets/js/contratos-admin.js', array( 'jquery', 'media-views' ), filemtime( $path ), true );
 }
 add_action( 'admin_enqueue_scripts', 'conferp_enqueue_contratos_admin_assets' );
+

@@ -1,0 +1,61 @@
+.conferp-cookie-consent {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    z-index: 1050;
+    max-width: 900px;
+    max-height: 80vh;
+    overflow: auto;
+    margin-inline: auto;
+    padding: 1.25rem;
+    border: 1px solid $gray-400;
+    border-radius: 25px;
+    background: $white;
+    color: $institution-heading-color;
+    box-shadow: 0 4px 24px rgba($black, .18);
+    font-family: $font-family-sans-serif;
+    font-size: calc(.875rem * var(--conferp-font-scale, 1));
+    h2 { font-size: 1.35em; font-weight: 700; color: inherit; }
+    a { color: $institution-primary; text-decoration: underline; }
+    fieldset { padding: 1rem; margin-bottom: .75rem; background: $institution-background-light; border-radius: 12px; }
+    legend { font-size: 1.1em; font-weight: 600; }
+    label { display: block; padding: .4rem 0; }
+    &__help { margin: .75rem 0 0; font-size: .9em; line-height: 1.5; }
+    &__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .btn-conferp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        height: auto;
+        padding: .625rem 1.25rem;
+        line-height: 1.3;
+        font-size: inherit;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .btn-conferp-primary { background: $institution-primary; color: $white; }
+    .btn-conferp-primary:hover { background: $institution-heading-color; }
+    :focus-visible { outline: 3px solid $institution-primary; outline-offset: 3px; }
+    @media (max-width: 575.98px) { inset: auto .5rem .5rem; padding: 1rem; &__actions > button { width: 100%; } }
+}
+.conferp-cookie-consent[hidden], .conferp-cookie-consent [hidden] { display: none !important; }
+.conferp-high-contrast .conferp-cookie-consent {
+    background: $black; color: $white; border-color: $white;
+    fieldset { background: $black; }
+    a { color: #ffff00; }
+    .btn-conferp { background: $black; color: $white; border-color: $white; }
+    :focus-visible { outline-color: #ffff00; }
+}
+
+.elementor-widget-button.conferp-cookie-settings .elementor-button,
+button.conferp-cookie-settings {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: .625rem 1.25rem !important;
+    line-height: 1.3;
+    white-space: normal;
+}

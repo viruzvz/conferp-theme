@@ -51,6 +51,7 @@
 @import "components/home-conrerps";
 @import "components/elementor-internal-page";
 @import "components/conrerps-accordion";
+@import "components/atendimento.scss";
 
 /* Notícias */
 @import "components/news";
@@ -98,6 +99,9 @@
 /* Links Institucionais */
 @import "components/home-links-institucionais";
 
+/* Comunicado temporário de implantação */
+@import "components/home-popup-comunicado";
+
 /* Fixers */
 // @import "components/elementor-theme-isolation";
 /* ==========================================================
@@ -133,3 +137,12 @@
 ========================================================== */
 
 @import "utilities/helpers";
+
+/* Cookie consent */
+@import "components/cookie-consent";
+
+/* Mapa do Site */
+@import "components/sitemap";
+
+/* Alto contraste: último import para respeitar a cascata. */
+@import "base/high-contrast-modules";

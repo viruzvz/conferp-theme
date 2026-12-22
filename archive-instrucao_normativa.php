@@ -13,7 +13,8 @@ $archive_url = get_post_type_archive_link( 'instrucao_normativa' );
 ?>
 <main id="primary" class="site-main instrucoes-page">
     <?php get_template_part( 'template-parts/global/page-heading', null, array(
-        'title' => __( 'Instruções Normativas', 'conferp' ),
+        'title' => __( 'Instruções', 'conferp' ),
+        'highlight' => __( 'Normativas', 'conferp' ),
         'description' => __( 'Consulte as Instruções Normativas emitidas pelo CONFERP.', 'conferp' ),
     ) ); ?>
     <section class="instrucoes-search" aria-label="<?php esc_attr_e( 'Pesquisar instruções normativas', 'conferp' ); ?>">

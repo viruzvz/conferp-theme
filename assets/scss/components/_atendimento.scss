@@ -1,0 +1,338 @@
+
+/* ==========================================================
+   CONFERP — CANAIS DE ATENDIMENTO
+   ========================================================== */
+
+.conferp-atendimento {
+
+    width: 100%;
+    padding: 24px 28px;
+
+    background-color: $gray-100;
+
+    border: 1px solid $gray-400;
+    border-radius: 25px;
+
+    color: $institution-heading-color;
+
+    font-family: $font-family-sans-serif;
+    font-size: .875rem;
+    line-height: 1.5;
+
+
+    /* ------------------------------------------------------
+       Table
+       ------------------------------------------------------ */
+
+    &__table {
+
+        width: 100%;
+        margin: 0;
+
+        border: 0;
+        border-collapse: collapse;
+
+        table-layout: fixed;
+
+        background-color: transparent;
+
+
+        th,
+        td {
+            padding: 18px 0;
+
+            border: 0;
+            border-bottom: 1px solid $gray-400;
+
+            background-color: transparent;
+
+            vertical-align: middle;
+            text-align: left;
+        }
+
+
+        thead th {
+            padding-top: 4px;
+            padding-bottom: 14px;
+
+            color: $institution-heading-color;
+
+            font-size: .875rem;
+            font-weight: 700;
+        }
+
+
+        thead th:first-child {
+            padding-left: 20px;
+        }
+
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+
+        th:not(:last-child),
+        td:not(:last-child) {
+            padding-right: 24px;
+        }
+
+    }
+
+
+    /* ------------------------------------------------------
+       Columns
+       ------------------------------------------------------ */
+
+    &__col-necessidade {
+        width: 44%;
+    }
+
+    &__col-canal {
+        width: 35%;
+    }
+
+    &__col-acao {
+        width: 21%;
+    }
+
+
+    /* ------------------------------------------------------
+       Necessidade
+       ------------------------------------------------------ */
+
+    &__necessidade {
+
+        display: flex;
+
+        align-items: center;
+        gap: 20px;
+
+        span {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+    }
+
+
+    /* ------------------------------------------------------
+       Icons
+       ------------------------------------------------------ */
+
+    &__icon {
+
+        display: block;
+
+        width: 28px;
+        height: 28px;
+
+        flex: 0 0 28px;
+
+        color: $institution-primary;
+
+    }
+
+
+    /* ------------------------------------------------------
+       Canal
+       ------------------------------------------------------ */
+
+    &__canal {
+        color: $institution-heading-color;
+        overflow-wrap: break-word;
+    }
+
+
+    /* ------------------------------------------------------
+       Actions
+       Reutiliza o sistema de botões do tema.
+       ------------------------------------------------------ */
+
+    &__acao {
+
+        .btn-conferp {
+
+            max-width: 100%;
+            min-height: 30px;
+
+            line-height: 1.3;
+
+            white-space: normal;
+
+        }
+
+    }
+
+
+    /* ======================================================
+       TABLET — abaixo de LG
+       ====================================================== */
+
+    @media (max-width: 991.98px) {
+
+        padding: 20px;
+
+        &__table {
+
+            th,
+            td {
+                padding-top: 16px;
+                padding-bottom: 16px;
+            }
+
+            th:not(:last-child),
+            td:not(:last-child) {
+                padding-right: 14px;
+            }
+
+        }
+
+        &__col-necessidade {
+            width: 42%;
+        }
+
+        &__col-canal {
+            width: 32%;
+        }
+
+        &__col-acao {
+            width: 26%;
+        }
+
+        &__necessidade {
+            gap: 12px;
+        }
+
+        &__icon {
+            width: 24px;
+            height: 24px;
+            flex-basis: 24px;
+        }
+
+    }
+
+
+    /* ======================================================
+       MOBILE — abaixo de MD
+       ====================================================== */
+
+    @media (max-width: 767.98px) {
+
+        padding: 18px;
+        border-radius: 20px;
+
+        &__table {
+
+            display: block;
+
+            colgroup {
+                display: none;
+            }
+
+            thead {
+                position: absolute;
+
+                width: 1px;
+                height: 1px;
+
+                padding: 0;
+                margin: -1px;
+
+                overflow: hidden;
+
+                clip: rect(0, 0, 0, 0);
+                clip-path: inset(50%);
+
+                white-space: nowrap;
+                border: 0;
+            }
+
+            tbody {
+                display: block;
+                width: 100%;
+            }
+
+            tbody tr {
+
+                display: flex;
+                flex-direction: column;
+
+                gap: 12px;
+
+                padding: 20px 0;
+
+                border-bottom: 1px solid $gray-400;
+
+                &:first-child {
+                    padding-top: 0;
+                }
+
+                &:last-child {
+                    padding-bottom: 0;
+                    border-bottom: 0;
+                }
+
+            }
+
+            tbody td,
+            tbody td:not(:last-child) {
+
+                display: block;
+
+                width: 100%;
+                padding: 0;
+
+                border: 0;
+
+            }
+
+        }
+
+
+        &__necessidade {
+
+            align-items: flex-start;
+            gap: 12px;
+
+            font-weight: 500;
+
+        }
+
+
+        &__canal {
+
+            &::before {
+
+                content: "Canal indicado";
+
+                display: block;
+
+                margin-bottom: 3px;
+
+                color: $institution-heading-color;
+
+                font-size: .75rem;
+                font-weight: 700;
+
+            }
+
+        }
+
+
+        &__acao {
+
+            .btn-conferp {
+
+                width: 100%;
+                min-height: 44px;
+
+                justify-content: center;
+
+            }
+
+        }
+
+    }
+
+}

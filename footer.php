@@ -49,7 +49,12 @@ get_template_part(
 ?>
 
 
-<?php wp_footer(); ?>
+<?php
+if ( is_front_page() ) {
+    get_template_part( 'template-parts/home/popup-comunicado' );
+}
+wp_footer();
+?>
 
 </body>
 </html>

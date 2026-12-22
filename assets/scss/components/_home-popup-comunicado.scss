@@ -1,0 +1,21 @@
+.conferp-popup-comunicado {
+  --bs-modal-width: 640px;
+  --bs-modal-border-radius: 25px;
+  --bs-modal-border-width: 0;
+  font-family: inherit;
+  .modal-content { border-radius: 25px; overflow: hidden; background: #fff; color: #333; }
+  .modal-header { background: #1E284B; color: #fff; padding: 20px 24px; align-items: flex-start; border: 0; }
+  .modal-header strong { font-size: 1.25rem; letter-spacing: .04em; }
+  .modal-header p { margin: 12px 0 0; font-size: .875rem; }
+  .modal-body { padding: 22px 24px; line-height: 1.55; }
+  h2 { color: #1C4772; font-size: 1.35rem; font-weight: 600; margin: 0 0 18px; }
+  &__items { background: #F2F6FF; border-radius: 20px; padding: 14px 18px 14px 36px; margin-bottom: 20px; }
+  &__actions { display: grid; gap: 12px; margin: 22px 0; }
+  &__primary, &__secondary { display: block; width: 100%; text-align: center; border: 1px solid #1C4772; border-radius: 30px; padding: 10px 16px; font: inherit; font-weight: 600; text-decoration: none; }
+  &__primary { background: #1C4772; color: #fff; &:hover { background: #1E284B; color: #fff; } }
+  &__secondary { background: #fff; color: #1C4772; &:hover { background: #F2F6FF; } }
+  a:focus-visible, button:focus-visible { outline: 3px solid #508DC5; outline-offset: 3px; }
+  &__thanks { border-top: 1px solid #ccc; padding-top: 18px; text-align: center; margin: 0; }
+  @media (max-width: 575.98px) { .modal-header, .modal-body { padding: 16px; } h2 { font-size: 1.15rem; } }
+  @media (forced-colors: active) { .modal-content, &__primary, &__secondary { border: 1px solid CanvasText; } }
+}
